@@ -1,0 +1,86 @@
+@AspNetCore10ValidationApi_HostAddress = http://localhost:5118
+
+GET {{AspNetCore10ValidationApi_HostAddress}}/
+Accept: application/json
+
+###
+
+GET {{AspNetCore10ValidationApi_HostAddress}}/swagger/v1/swagger.json
+Accept: application/json
+
+###
+
+POST {{AspNetCore10ValidationApi_HostAddress}}/orders
+Content-Type: application/json
+
+{
+  "customerName": "Mahesh",
+  "email": "mahesh@example.com",
+  "discountPercent": 10,
+  "shippingAddress": {
+    "street": "1 Main Street",
+    "city": "Bengaluru",
+    "countryCode": "IN",
+    "postalCode": "560001"
+  },
+  "lines": [
+    {
+      "sku": "BOOK-10",
+      "quantity": 2,
+      "unitPrice": 30
+    }
+  ]
+}
+
+###
+
+POST {{AspNetCore10ValidationApi_HostAddress}}/orders
+Content-Type: application/json
+
+{
+  "customerName": "Ma",
+  "email": "not-an-email",
+  "discountPercent": 10,
+  "shippingAddress": {
+    "street": "",
+    "city": "Bengaluru",
+    "countryCode": "India",
+    "postalCode": "1"
+  },
+  "lines": [
+    {
+      "sku": "",
+      "quantity": 0,
+      "unitPrice": 0
+    }
+  ]
+}
+
+###
+
+GET {{AspNetCore10ValidationApi_HostAddress}}/products/search?term=api&take=3
+Accept: application/json
+X-Client-Version: 1.0
+
+###
+
+GET {{AspNetCore10ValidationApi_HostAddress}}/products/3
+Accept: application/json
+
+###
+
+POST {{AspNetCore10ValidationApi_HostAddress}}/orders/draft
+Content-Type: application/json
+
+{
+  "customerName": "",
+  "email": "invalid",
+  "discountPercent": 99,
+  "shippingAddress": {
+    "street": "",
+    "city": "",
+    "countryCode": "INVALID",
+    "postalCode": ""
+  },
+  "lines": []
+}

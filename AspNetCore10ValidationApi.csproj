@@ -1,0 +1,22 @@
+<!-- Declares this file as an ASP.NET Core web project using the Web SDK. -->
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!-- Groups core build settings for the application. -->
+  <PropertyGroup>
+    <!-- Targets .NET 10 so the app can use ASP.NET Core 10 features. -->
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- Enables nullable reference type analysis for safer model definitions. -->
+    <Nullable>enable</Nullable>
+    <!-- Enables common implicit using directives to reduce boilerplate. -->
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <!-- Groups NuGet package references used by the application. -->
+  <ItemGroup>
+    <!-- Adds ASP.NET Core OpenAPI support for generating endpoint documentation. -->
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.8" />
+    <!-- Adds Swashbuckle Swagger generation and Swagger UI middleware. -->
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="10.1.7" />
+  </ItemGroup>
+
+</Project>
